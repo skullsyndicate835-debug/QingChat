@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QingChat 轻聊 — 聊天，就该只有你们两个人知道</title>
+<meta name="description" content="不用手机号注册的加密聊天。私钥只在你手机里，服务器看不到你聊了什么。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;background:#07131f;color:#e8f2f8;line-height:1.7}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(600px 400px at 15% 0%,rgba(20,184,166,.35),transparent),radial-gradient(700px 500px at 90% 20%,rgba(37,99,235,.3),transparent);pointer-events:none}
+.wrap{position:relative;max-width:880px;margin:0 auto;padding:0 20px 60px}
+nav{display:flex;gap:18px;align-items:center;padding:18px 0;font-size:15px}
+nav b{font-size:19px;margin-right:auto}
+nav a{color:#bcd6e6;text-decoration:none}
+.hero{text-align:center;padding:56px 0 36px}
+.logo{width:92px;height:92px;border-radius:24px;background:linear-gradient(135deg,#14b8a6,#2563eb);display:inline-flex;align-items:center;justify-content:center;font-size:44px;font-weight:700;color:#fff;box-shadow:0 12px 40px rgba(20,184,166,.4)}
+h1{font-size:34px;margin:22px 0 10px;line-height:1.35}
+.sub{color:#bcd6e6;font-size:17px;max-width:560px;margin:0 auto}
+.dl{display:inline-block;margin-top:28px;background:linear-gradient(135deg,#14b8a6,#0ea5e9);color:#fff;font-size:18px;font-weight:600;padding:15px 44px;border-radius:999px;text-decoration:none;box-shadow:0 10px 30px rgba(14,165,233,.4)}
+.dl.off{opacity:.45;pointer-events:none}
+.meta{color:#8fb0c4;font-size:13px;margin-top:12px}
+h2{font-size:24px;margin:52px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:20px;backdrop-filter:blur(12px)}
+.card h3{font-size:17px;margin-bottom:6px}
+.card p{color:#bcd6e6;font-size:14.5px}
+.box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:22px}
+.box p,.box li{color:#cfe2ee;font-size:15px}
+.box ul{padding-left:20px}
+details{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{color:#bcd6e6;margin-top:8px;font-size:14.5px}
+footer{text-align:center;color:#7d9db2;font-size:13px;margin-top:60px}
+a{color:#38bdf8}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><b>QingChat</b><a href="#features">功能</a><a href="#security">安全</a><a href="#download">下载</a><a href="#faq">问答</a></nav>
+
+<section class="hero">
+<div class="logo">Q</div>
+<h1>聊天，就该只有你们两个人知道</h1>
+<p class="sub">不用手机号注册。私钥只在你手机里，服务器上存的是密文，我们自己也看不到你聊了什么。</p>
+<a class="dl" id="dlBtn" href="#">下载安卓版</a>
+<p class="meta" id="dlMeta">正在读取最新版本…</p>
+</section>
+
+<h2 id="features">有什么功能</h2>
+<div class="grid">
+<div class="card"><h3>端到端加密</h3><p>私聊群聊默认加密，双棘轮密钥用完就换。手机被入侵过，旧密钥也解不开新消息。</p></div>
+<div class="card"><h3>不用手机号</h3><p>起个用户名、设个密码就能用。一次性邀请链接加好友，对方不用搜你。</p></div>
+<div class="card"><h3>双通道混淆</h3><p>真流量和虚拟流量混在一起走，外面分不清哪条是真的。不用开 VPN，连接只要一两秒。</p></div>
+<div class="card"><h3>Tor 洋葱模式</h3><p>需要强匿名时切过去，连 IP 都藏住。慢一些，自己选。</p></div>
+<div class="card"><h3>阅后即焚</h3><p>看一次就焚、防截屏、应用锁、销毁密码、隐身档案，想要的保护都有。</p></div>
+<div class="card"><h3>频道和投票</h3><p>建频道发广播，群里投票、置顶消息、话题回复，日常聊天该有的都有。</p></div>
+<div class="card"><h3>非托管钱包</h3><p>BNB 链和以太坊，USDC、USDT 能收能转。私钥只在手机里，谁都碰不了。</p></div>
+<div class="card"><h3>8 个账号切换</h3><p>工作生活分开，点一下就换，数据互不干扰。16 种语言。</p></div>
+</div>
+
+<h2 id="security">安全这事，说实话</h2>
+<div class="box">
+<p><b>服务器看不到的：</b>你的私聊和群聊内容、你的私钥、你的钱包。消息在你手机上加密，服务器只存密文。</p>
+<p style="margin-top:10px"><b>服务器能看到的：</b>谁和谁在聊天、什么时间聊。频道是广播，消息不加密；给官方账号的反馈我们能看到，不然没法处理。这些都写明，不藏着。</p>
+<p style="margin-top:10px">助记词丢了谁都找不回，这是钱包真独立的代价。官方永远不会问你要助记词和密码。</p>
+</div>
+
+<h2 id="download">下载安装</h2>
+<div class="box">
+<ul>
+<li>点上面的按钮下载安装包（约 3.8MB）</li>
+<li>手机提示未知来源时，点「允许」或「仍然安装」</li>
+<li>装好打开，注册个用户名就能聊，不用手机号</li>
+<li>以后更新在应用里点一下就行，不用卸载，聊天记录都在</li>
+</ul>
+</div>
+
+<h2 id="faq">常见问题</h2>
+<details><summary>收费吗？</summary><p>现在免费，还在测试阶段。</p></details>
+<details><summary>为什么不用手机号？</summary><p>手机号是最容易把人对上号的东西。QingChat 只认用户名，你是谁你自己说了算。</p></details>
+<details><summary>助记词丢了怎么办？</summary><p>找不回。钱包是非托管的，私钥只在你手机里，我们没有备份。创建时抄好，放稳妥地方。</p></details>
+<details><summary>转账转错链了怎么办？</summary><p>也找不回。转之前看清链：BNB 链的 USDC 转 BNB 链地址，以太坊的转以太坊地址。第一次先小额试。</p></details>
+<details><summary>哪里不好用找谁？</summary><p>应用里有个 QingChat Official，注册完就在列表里置顶。直接在那儿跟我们说，看到就改。</p></details>
+
+<footer>QingChat 轻聊 · 还在测试，慢慢变好</footer>
+</div>
+<script>
+fetch('version.json?t='+Date.now()).then(r=>r.json()).then(v=>{
+  var btn=document.getElementById('dlBtn'),meta=document.getElementById('dlMeta');
+  if(v.url && new Date(v.expires_at)>new Date()){
+    btn.href=v.url;
+    meta.textContent='最新版 v'+v.versionName+' · 约 3.8MB · 安卓';
+  }else{
+    btn.classList.add('off');btn.textContent='下载链接刷新中';
+    meta.textContent='稍等一会儿再来，或者在应用里检查更新';
+  }
+}).catch(function(){
+  document.getElementById('dlMeta').textContent='版本信息读取失败，刷新页面试试';
+});
+</script>
+</body>
+</html>
