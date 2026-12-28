@@ -4,15 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QingChat 轻聊 — 聊天，就该只有你们两个人知道</title>
-<meta name="description" content="不用手机号注册的加密聊天。私钥只在你手机里，服务器看不到你聊了什么。">
+<meta name="description" id="metaDesc" content="不用手机号注册的加密聊天。私钥只在你手机里，服务器看不到你聊了什么。">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;background:#07131f;color:#e8f2f8;line-height:1.7}
 body::before{content:"";position:fixed;inset:0;background:radial-gradient(600px 400px at 15% 0%,rgba(20,184,166,.35),transparent),radial-gradient(700px 500px at 90% 20%,rgba(37,99,235,.3),transparent);pointer-events:none}
 .wrap{position:relative;max-width:880px;margin:0 auto;padding:0 20px 60px}
-nav{display:flex;gap:18px;align-items:center;padding:18px 0;font-size:15px}
+nav{display:flex;gap:18px;align-items:center;padding:18px 0;font-size:15px;flex-wrap:wrap}
 nav b{font-size:19px;margin-right:auto}
 nav a{color:#bcd6e6;text-decoration:none}
+#langBtn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#e8f2f8;border-radius:999px;padding:4px 14px;font-size:14px;cursor:pointer}
+#langBtn:hover{background:rgba(255,255,255,.16)}
 .hero{text-align:center;padding:56px 0 36px}
 .logo{width:92px;height:92px;border-radius:24px;background:linear-gradient(135deg,#14b8a6,#2563eb);display:inline-flex;align-items:center;justify-content:center;font-size:44px;font-weight:700;color:#fff;box-shadow:0 12px 40px rgba(20,184,166,.4)}
 h1{font-size:34px;margin:22px 0 10px;line-height:1.35}
@@ -37,67 +39,166 @@ a{color:#38bdf8}
 </head>
 <body>
 <div class="wrap">
-<nav><b>QingChat</b><a href="#features">功能</a><a href="#security">安全</a><a href="#download">下载</a><a href="#faq">问答</a></nav>
+<nav><b>QingChat</b><a href="#features" data-i18n="navFeatures">功能</a><a href="#security" data-i18n="navSecurity">安全</a><a href="#download" data-i18n="navDownload">下载</a><a href="#faq" data-i18n="navFaq">问答</a><button id="langBtn" type="button">EN</button></nav>
 
 <section class="hero">
 <div class="logo">Q</div>
-<h1>聊天，就该只有你们两个人知道</h1>
-<p class="sub">不用手机号注册。私钥只在你手机里，服务器上存的是密文，我们自己也看不到你聊了什么。</p>
+<h1 data-i18n="heroTitle">聊天，就该只有你们两个人知道</h1>
+<p class="sub" data-i18n="heroSub">不用手机号注册。私钥只在你手机里，服务器上存的是密文，我们自己也看不到你聊了什么。</p>
 <a class="dl" id="dlBtn" href="#">下载安卓版</a>
 <p class="meta" id="dlMeta">正在读取最新版本…</p>
 </section>
 
-<h2 id="features">有什么功能</h2>
+<h2 id="features" data-i18n="featuresTitle">有什么功能</h2>
 <div class="grid">
-<div class="card"><h3>端到端加密</h3><p>私聊群聊默认加密，双棘轮密钥用完就换。手机被入侵过，旧密钥也解不开新消息。</p></div>
-<div class="card"><h3>不用手机号</h3><p>起个用户名、设个密码就能用。一次性邀请链接加好友，对方不用搜你。</p></div>
-<div class="card"><h3>双通道混淆</h3><p>真流量和虚拟流量混在一起走，外面分不清哪条是真的。不用开 VPN，连接只要一两秒。</p></div>
-<div class="card"><h3>Tor 洋葱模式</h3><p>需要强匿名时切过去，连 IP 都藏住。慢一些，自己选。</p></div>
-<div class="card"><h3>阅后即焚</h3><p>看一次就焚、防截屏、应用锁、销毁密码、隐身档案，想要的保护都有。</p></div>
-<div class="card"><h3>频道和投票</h3><p>建频道发广播，群里投票、置顶消息、话题回复，日常聊天该有的都有。</p></div>
-<div class="card"><h3>非托管钱包</h3><p>BNB 链和以太坊，USDC、USDT 能收能转。私钥只在手机里，谁都碰不了。</p></div>
-<div class="card"><h3>8 个账号切换</h3><p>工作生活分开，点一下就换，数据互不干扰。16 种语言。</p></div>
+<div class="card"><h3 data-i18n="f1t">端到端加密</h3><p data-i18n="f1p">私聊群聊默认加密，双棘轮密钥用完就换。手机被入侵过，旧密钥也解不开新消息。</p></div>
+<div class="card"><h3 data-i18n="f2t">不用手机号</h3><p data-i18n="f2p">起个用户名、设个密码就能用。一次性邀请链接加好友，对方不用搜你。</p></div>
+<div class="card"><h3 data-i18n="f3t">双通道混淆</h3><p data-i18n="f3p">真流量和虚拟流量混在一起走，外面分不清哪条是真的。不用开 VPN，连接只要一两秒。</p></div>
+<div class="card"><h3 data-i18n="f4t">Tor 洋葱模式</h3><p data-i18n="f4p">需要强匿名时切过去，连 IP 都藏住。慢一些，自己选。</p></div>
+<div class="card"><h3 data-i18n="f5t">阅后即焚</h3><p data-i18n="f5p">看一次就焚、防截屏、应用锁、销毁密码、隐身档案，想要的保护都有。</p></div>
+<div class="card"><h3 data-i18n="f6t">频道和投票</h3><p data-i18n="f6p">建频道发广播，群里投票、置顶消息、话题回复，日常聊天该有的都有。</p></div>
+<div class="card"><h3 data-i18n="f7t">非托管钱包</h3><p data-i18n="f7p">BNB 链和以太坊，USDC、USDT 能收能转。私钥只在手机里，谁都碰不了。</p></div>
+<div class="card"><h3 data-i18n="f8t">8 个账号切换</h3><p data-i18n="f8p">工作生活分开，点一下就换，数据互不干扰。16 种语言。</p></div>
 </div>
 
-<h2 id="security">安全这事，说实话</h2>
+<h2 id="security" data-i18n="securityTitle">安全这事，说实话</h2>
 <div class="box">
-<p><b>服务器看不到的：</b>你的私聊和群聊内容、你的私钥、你的钱包。消息在你手机上加密，服务器只存密文。</p>
-<p style="margin-top:10px"><b>服务器能看到的：</b>谁和谁在聊天、什么时间聊。频道是广播，消息不加密；给官方账号的反馈我们能看到，不然没法处理。这些都写明，不藏着。</p>
-<p style="margin-top:10px">助记词丢了谁都找不回，这是钱包真独立的代价。官方永远不会问你要助记词和密码。</p>
+<p data-i18n-html="sec1"><b>服务器看不到的：</b>你的私聊和群聊内容、你的私钥、你的钱包。消息在你手机上加密，服务器只存密文。</p>
+<p style="margin-top:10px" data-i18n-html="sec2"><b>服务器能看到的：</b>谁和谁在聊天、什么时间聊。频道是广播，消息不加密；给官方账号的反馈我们能看到，不然没法处理。这些都写明，不藏着。</p>
+<p style="margin-top:10px" data-i18n="sec3">助记词丢了谁都找不回，这是钱包真独立的代价。官方永远不会问你要助记词和密码。</p>
 </div>
 
-<h2 id="download">下载安装</h2>
+<h2 id="download" data-i18n="downloadTitle">下载安装</h2>
 <div class="box">
 <ul>
-<li>点上面的按钮下载安装包（约 3.8MB）</li>
-<li>手机提示未知来源时，点「允许」或「仍然安装」</li>
-<li>装好打开，注册个用户名就能聊，不用手机号</li>
-<li>以后更新在应用里点一下就行，不用卸载，聊天记录都在</li>
+<li data-i18n="dl1">点上面的按钮下载安装包（约 3.8MB）</li>
+<li data-i18n="dl2">手机提示未知来源时，点「允许」或「仍然安装」</li>
+<li data-i18n="dl3">装好打开，注册个用户名就能聊，不用手机号</li>
+<li data-i18n="dl4">以后更新在应用里点一下就行，不用卸载，聊天记录都在</li>
 </ul>
 </div>
 
-<h2 id="faq">常见问题</h2>
-<details><summary>收费吗？</summary><p>现在免费，还在测试阶段。</p></details>
-<details><summary>为什么不用手机号？</summary><p>手机号是最容易把人对上号的东西。QingChat 只认用户名，你是谁你自己说了算。</p></details>
-<details><summary>助记词丢了怎么办？</summary><p>找不回。钱包是非托管的，私钥只在你手机里，我们没有备份。创建时抄好，放稳妥地方。</p></details>
-<details><summary>转账转错链了怎么办？</summary><p>也找不回。转之前看清链：BNB 链的 USDC 转 BNB 链地址，以太坊的转以太坊地址。第一次先小额试。</p></details>
-<details><summary>哪里不好用找谁？</summary><p>应用里有个 QingChat Official，注册完就在列表里置顶。直接在那儿跟我们说，看到就改。</p></details>
+<h2 id="faq" data-i18n="faqTitle">常见问题</h2>
+<details><summary data-i18n="q1">收费吗？</summary><p data-i18n="a1">现在免费，还在测试阶段。</p></details>
+<details><summary data-i18n="q2">为什么不用手机号？</summary><p data-i18n="a2">手机号是最容易把人对上号的东西。QingChat 只认用户名，你是谁你自己说了算。</p></details>
+<details><summary data-i18n="q3">助记词丢了怎么办？</summary><p data-i18n="a3">找不回。钱包是非托管的，私钥只在你手机里，我们没有备份。创建时抄好，放稳妥地方。</p></details>
+<details><summary data-i18n="q4">转账转错链了怎么办？</summary><p data-i18n="a4">也找不回。转之前看清链：BNB 链的 USDC 转 BNB 链地址，以太坊的转以太坊地址。第一次先小额试。</p></details>
+<details><summary data-i18n="q5">哪里不好用找谁？</summary><p data-i18n="a5">应用里有个 QingChat Official，注册完就在列表里置顶。直接在那儿跟我们说，看到就改。</p></details>
 
-<footer>QingChat 轻聊 · 还在测试，慢慢变好</footer>
+<footer data-i18n="footer">QingChat 轻聊 · 还在测试，慢慢变好</footer>
 </div>
 <script>
+var I18N={
+zh:{
+ title:"QingChat 轻聊 — 聊天，就该只有你们两个人知道",
+ desc:"不用手机号注册的加密聊天。私钥只在你手机里，服务器看不到你聊了什么。",
+ navFeatures:"功能",navSecurity:"安全",navDownload:"下载",navFaq:"问答",
+ heroTitle:"聊天，就该只有你们两个人知道",
+ heroSub:"不用手机号注册。私钥只在你手机里，服务器上存的是密文，我们自己也看不到你聊了什么。",
+ dlBtn:"下载安卓版",dlLoading:"正在读取最新版本…",
+ dlMeta:function(v){return "最新版 v"+v+" · 约 3.8MB · 安卓"},
+ dlRefreshing:"下载链接刷新中",dlWait:"稍等一会儿再来，或者在应用里检查更新",
+ dlError:"版本信息读取失败，刷新页面试试",
+ featuresTitle:"有什么功能",
+ f1t:"端到端加密",f1p:"私聊群聊默认加密，双棘轮密钥用完就换。手机被入侵过，旧密钥也解不开新消息。",
+ f2t:"不用手机号",f2p:"起个用户名、设个密码就能用。一次性邀请链接加好友，对方不用搜你。",
+ f3t:"双通道混淆",f3p:"真流量和虚拟流量混在一起走，外面分不清哪条是真的。不用开 VPN，连接只要一两秒。",
+ f4t:"Tor 洋葱模式",f4p:"需要强匿名时切过去，连 IP 都藏住。慢一些，自己选。",
+ f5t:"阅后即焚",f5p:"看一次就焚、防截屏、应用锁、销毁密码、隐身档案，想要的保护都有。",
+ f6t:"频道和投票",f6p:"建频道发广播，群里投票、置顶消息、话题回复，日常聊天该有的都有。",
+ f7t:"非托管钱包",f7p:"BNB 链和以太坊，USDC、USDT 能收能转。私钥只在手机里，谁都碰不了。",
+ f8t:"8 个账号切换",f8p:"工作生活分开，点一下就换，数据互不干扰。16 种语言。",
+ securityTitle:"安全这事，说实话",
+ sec1:"<b>服务器看不到的：</b>你的私聊和群聊内容、你的私钥、你的钱包。消息在你手机上加密，服务器只存密文。",
+ sec2:"<b>服务器能看到的：</b>谁和谁在聊天、什么时间聊。频道是广播，消息不加密；给官方账号的反馈我们能看到，不然没法处理。这些都写明，不藏着。",
+ sec3:"助记词丢了谁都找不回，这是钱包真独立的代价。官方永远不会问你要助记词和密码。",
+ downloadTitle:"下载安装",
+ dl1:"点上面的按钮下载安装包（约 3.8MB）",
+ dl2:"手机提示未知来源时，点「允许」或「仍然安装」",
+ dl3:"装好打开，注册个用户名就能聊，不用手机号",
+ dl4:"以后更新在应用里点一下就行，不用卸载，聊天记录都在",
+ faqTitle:"常见问题",
+ q1:"收费吗？",a1:"现在免费，还在测试阶段。",
+ q2:"为什么不用手机号？",a2:"手机号是最容易把人对上号的东西。QingChat 只认用户名，你是谁你自己说了算。",
+ q3:"助记词丢了怎么办？",a3:"找不回。钱包是非托管的，私钥只在你手机里，我们没有备份。创建时抄好，放稳妥地方。",
+ q4:"转账转错链了怎么办？",a4:"也找不回。转之前看清链：BNB 链的 USDC 转 BNB 链地址，以太坊的转以太坊地址。第一次先小额试。",
+ q5:"哪里不好用找谁？",a5:"应用里有个 QingChat Official，注册完就在列表里置顶。直接在那儿跟我们说，看到就改。",
+ footer:"QingChat 轻聊 · 还在测试，慢慢变好"
+},
+en:{
+ title:"QingChat — Your chats should stay between you two",
+ desc:"Encrypted chat with no phone number needed. Your private key stays on your phone, and the server can't read your messages.",
+ navFeatures:"Features",navSecurity:"Security",navDownload:"Download",navFaq:"FAQ",
+ heroTitle:"Your chats should stay between you two",
+ heroSub:"No phone number needed. Your private key stays on your phone, the server only stores ciphertext, and even we can't read what you say.",
+ dlBtn:"Download for Android",dlLoading:"Loading the latest version…",
+ dlMeta:function(v){return "Latest v"+v+" · ~3.8 MB · Android"},
+ dlRefreshing:"Download link refreshing",dlWait:"Check back in a bit, or look for updates in the app",
+ dlError:"Couldn't load version info. Refresh the page and try again",
+ featuresTitle:"Features",
+ f1t:"End-to-end encrypted",f1p:"Private and group chats are encrypted by default, with double-ratchet keys that rotate as you talk. Even if your phone was compromised before, old keys can't unlock new messages.",
+ f2t:"No phone number",f2p:"Pick a username, set a password, and you're in. Add friends with one-time invite links — nobody has to search for you.",
+ f3t:"Dual-channel obfuscation",f3p:"Real traffic is mixed with dummy traffic, so outsiders can't tell which is which. No VPN needed, and it connects in a second or two.",
+ f4t:"Tor onion mode",f4p:"Switch it on when you need strong anonymity and hide your IP too. It's slower — your call.",
+ f5t:"Disappearing messages",f5p:"View-once messages, screenshot protection, app lock, a wipe password and a hidden profile. The protection you want is all here.",
+ f6t:"Channels and polls",f6p:"Broadcast with channels, run polls in groups, pin messages and reply in threads. Everything everyday chat needs.",
+ f7t:"Non-custodial wallet",f7p:"BNB Chain and Ethereum, send and receive USDC and USDT. Your private key stays on your phone, out of everyone's reach.",
+ f8t:"8 accounts, one tap",f8p:"Keep work and life separate and switch with a tap. Data stays apart. 16 languages included.",
+ securityTitle:"Security, honestly",
+ sec1:"<b>What the server can't see:</b> your private and group messages, your private keys, your wallet. Messages are encrypted on your phone; the server only stores ciphertext.",
+ sec2:"<b>What the server can see:</b> who talks to whom, and when. Channels are broadcasts and aren't encrypted, and we can read feedback sent to the Official account — otherwise we couldn't act on it. All stated up front, nothing hidden.",
+ sec3:"If you lose your recovery phrase, nobody can get it back. That's the price of a truly independent wallet. Official will never ask for your recovery phrase or password.",
+ downloadTitle:"Download and install",
+ dl1:"Tap the button above to download the installer (~3.8 MB)",
+ dl2:"If your phone warns about unknown sources, tap “Allow” or “Install anyway”",
+ dl3:"Open the app, register a username, and start chatting — no phone number",
+ dl4:"Future updates are one tap inside the app. No uninstalling, your chats stay put",
+ faqTitle:"FAQ",
+ q1:"Does it cost anything?",a1:"It's free for now, while we're still in testing.",
+ q2:"Why no phone number?",a2:"A phone number is the easiest way to tie an account to a real person. QingChat only knows your username — who you are is up to you.",
+ q3:"What if I lose my recovery phrase?",a3:"It's gone for good. The wallet is non-custodial, your private key lives only on your phone, and we keep no backup. Write it down when you create it and keep it somewhere safe.",
+ q4:"What if I send funds on the wrong chain?",a4:"Those are gone too. Check the chain before sending: BNB Chain USDC goes to a BNB Chain address, Ethereum to an Ethereum address. Try a small amount first.",
+ q5:"Who do I tell when something's wrong?",a5:"There's a QingChat Official account pinned at the top of your list after you sign up. Tell us there and we'll fix it.",
+ footer:"QingChat · Still in testing, getting better every day"
+}};
+var lang="zh";
+var dlState={type:"loading",version:""};
+function renderDl(){
+  var t=I18N[lang],btn=document.getElementById("dlBtn"),meta=document.getElementById("dlMeta");
+  if(dlState.type==="ok"){btn.textContent=t.dlBtn;meta.textContent=t.dlMeta(dlState.version);}
+  else if(dlState.type==="refresh"){btn.textContent=t.dlRefreshing;meta.textContent=t.dlWait;}
+  else if(dlState.type==="error"){btn.textContent=t.dlBtn;meta.textContent=t.dlError;}
+  else{btn.textContent=t.dlBtn;meta.textContent=t.dlLoading;}
+}
+function setLang(l){
+  lang=(l==="en")?"en":"zh";
+  var t=I18N[lang];
+  document.documentElement.lang=(lang==="en")?"en":"zh-CN";
+  document.title=t.title;
+  document.getElementById("metaDesc").setAttribute("content",t.desc);
+  document.querySelectorAll("[data-i18n]").forEach(function(el){el.textContent=t[el.getAttribute("data-i18n")];});
+  document.querySelectorAll("[data-i18n-html]").forEach(function(el){el.innerHTML=t[el.getAttribute("data-i18n-html")];});
+  document.getElementById("langBtn").textContent=(lang==="en")?"中文":"EN";
+  try{localStorage.setItem("qc-lang",lang);}catch(e){}
+  renderDl();
+}
+document.getElementById("langBtn").addEventListener("click",function(){setLang(lang==="en"?"zh":"en");});
+(function(){
+  var p=new URLSearchParams(location.search).get("lang"),saved=null;
+  try{saved=localStorage.getItem("qc-lang");}catch(e){}
+  if(p==="en"||p==="zh")setLang(p);
+  else if(saved==="en"||saved==="zh")setLang(saved);
+  else setLang((navigator.language||"").toLowerCase().indexOf("zh")===0?"zh":"en");
+})();
 fetch('version.json?t='+Date.now()).then(r=>r.json()).then(v=>{
-  var btn=document.getElementById('dlBtn'),meta=document.getElementById('dlMeta');
+  var btn=document.getElementById('dlBtn');
   if(v.url && new Date(v.expires_at)>new Date()){
-    btn.href=v.url;
-    meta.textContent='最新版 v'+v.versionName+' · 约 3.8MB · 安卓';
+    btn.href=v.url;dlState={type:"ok",version:v.versionName};
   }else{
-    btn.classList.add('off');btn.textContent='下载链接刷新中';
-    meta.textContent='稍等一会儿再来，或者在应用里检查更新';
+    btn.classList.add('off');dlState={type:"refresh",version:""};
   }
-}).catch(function(){
-  document.getElementById('dlMeta').textContent='版本信息读取失败，刷新页面试试';
-});
+  renderDl();
+}).catch(function(){dlState={type:"error",version:""};renderDl();});
 </script>
 </body>
 </html>
