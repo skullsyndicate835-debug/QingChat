@@ -197,7 +197,7 @@ document.getElementById("langBtn").addEventListener("click",function(){setLang(l
 })();
 fetch('version.json?t='+Date.now()).then(r=>r.json()).then(v=>{
   var btn=document.getElementById('dlBtn');
-  if(v.url && new Date(v.expires_at)>new Date()){
+  if(v.url && (!v.expires_at || new Date(v.expires_at)>new Date())){
     btn.href=v.url;dlState={type:"ok",version:v.versionName};
   }else{
     btn.classList.add('off');dlState={type:"refresh",version:""};
